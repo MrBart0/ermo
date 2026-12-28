@@ -58,15 +58,15 @@
   </div>
   <dl class="teclas">
     <div><dt>W A S D</dt><dd>andar</dd></div><div><dt>Shift</dt><dd>correr</dd></div><div><dt>Espaço</dt><dd>pular</dd></div><div><dt>C</dt><dd>agachar</dd></div>
-    <div><dt>V</dt><dd>1ª ou 3ª pessoa</dd></div><div><dt>Roda</dt><dd>afastar câmera</dd></div><div><dt>E</dt><dd>pegar, usar, falar</dd></div><div><dt>Clique</dt><dd>bater, comer, construir, pescar</dd></div>
-    <div><dt>Botão direito</dt><dd>mirar o arco</dd></div><div><dt>Tab</dt><dd>mochila e criação</dd></div><div><dt>1 a 6</dt><dd>trocar item</dd></div><div><dt>R</dt><dd>girar construção</dd></div>
+    <div><dt>V</dt><dd>1ª ou 3ª pessoa</dd></div><div><dt>Roda</dt><dd>afastar câmera</dd></div><div><dt>E</dt><dd>pegar, usar, falar</dd></div><div><dt>Clique</dt><dd>bater, atirar, comer, construir</dd></div>
+    <div><dt>Botão direito</dt><dd>mirar arco ou arma</dd></div><div><dt>Tab</dt><dd>mochila e criação</dd></div><div><dt>1 a 6</dt><dd>trocar item</dd></div><div><dt>R</dt><dd>recarregar, girar construção</dd></div>
   </dl>
 </section>
 
 <section id="fim"><h2>Você não resistiu</h2><p></p><button id="renascer" class="forte">Acordar de novo</button></section>
 <script>// Versão web: baixa o jogo e os bichos mostrando o andamento, e só então liga o jogo. Vai escrito dentro do index.html.
 (() => {
-  const LISTA = [["./jogo-65TRTFI2.js",984921],["./bichos/cervo-P23EDSUD.bin",142031],["./bichos/coelho-2STBFZCT.bin",69399],["./bichos/lobo-FVMFZQQY.bin",113079],["./bichos/urso-7PKSBYI4.bin",136757],["./bichos/javali-HMJJZOSE.bin",113371],["./bichos/raposa-CKLGCR4R.bin",107292],["./bichos/cabra-BQRMIUTQ.bin",157814],["./bichos/perdiz-YEPJMMO3.bin",71501],["./bichos/peixe-445XPSEH.bin",33402]], JOGO = LISTA[0][0], total = LISTA.reduce((s, a) => s + a[1], 0), $ = (s) => document.querySelector(s), txt = $('#carga'), barra = $('#baixa'), nivel = $('#baixa i'), lidos = {};
+  const LISTA = [["./jogo-IP4DHHZQ.js",1033916],["./bichos/cervo-P23EDSUD.bin",142031],["./bichos/coelho-2STBFZCT.bin",69399],["./bichos/lobo-FVMFZQQY.bin",113079],["./bichos/urso-7PKSBYI4.bin",136757],["./bichos/javali-HMJJZOSE.bin",113371],["./bichos/raposa-CKLGCR4R.bin",107292],["./bichos/cabra-BQRMIUTQ.bin",157814],["./bichos/perdiz-YEPJMMO3.bin",71501],["./bichos/peixe-445XPSEH.bin",33402]], JOGO = LISTA[0][0], total = LISTA.reduce((s, a) => s + a[1], 0), $ = (s) => document.querySelector(s), txt = $('#carga'), barra = $('#baixa'), nivel = $('#baixa i'), lidos = {};
   const pinta = () => { const p = Math.min(1, Object.values(lidos).reduce((a, b) => a + b, 0) / total); nivel.style.transform = `scaleX(${p})`; barra.setAttribute('aria-valuenow', Math.round(p * 100)); txt.textContent = `Baixando o jogo ${Math.round(p * 100)}%`; };
   const pegar = async ([nome, tam], vez = 0) => {
     try {
